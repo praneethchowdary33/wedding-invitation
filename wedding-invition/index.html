@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>praneeth & Bujji | Wedding Invitation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #fffaf5;
+            color: #3d3028;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 250, 245, 0.92);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        nav a {
+            color: #3d3028;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #a56a3a;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+            position: relative;
+
+            background:
+                linear-gradient(rgba(35, 22, 14, .35), rgba(35, 22, 14, .45)),
+                url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero small {
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(65px, 10vw, 120px);
+            line-height: .9;
+            margin: 25px 0;
+        }
+
+        .hero h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 32px;
+            font-weight: 400;
+        }
+
+        .date {
+            margin-top: 25px;
+            font-size: 18px;
+            letter-spacing: 3px;
+        }
+
+        .scroll {
+            margin-top: 45px;
+            display: inline-block;
+            padding: 13px 25px;
+            border: 1px solid white;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+        }
+
+        /* GENERAL */
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: #a56a3a;
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 55px;
+            margin-top: 10px;
+        }
+
+        /* STORY */
+
+        .story {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .story p {
+            line-height: 2;
+            font-size: 16px;
+        }
+
+        /* COUNTDOWN */
+
+        .countdown-section {
+            background: #f2e6d8;
+            text-align: center;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: white;
+            min-width: 120px;
+            padding: 25px 15px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.08);
+        }
+
+        .time-box strong {
+            display: block;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 48px;
+        }
+
+        .time-box span {
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* EVENTS */
+
+        .events {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .event {
+            background: white;
+            padding: 40px 25px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,.07);
+            transition: .3s;
+        }
+
+        .event:hover {
+            transform: translateY(-8px);
+        }
+
+        .event-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .event h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .event p {
+            line-height: 1.8;
+        }
+
+        /* VENUE */
+
+        .venue {
+            background: #3d3028;
+            color: white;
+            text-align: center;
+        }
+
+        .venue .section-title span {
+            color: #e5b982;
+        }
+
+        .venue h2 {
+            color: white;
+        }
+
+        .venue p {
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+
+        .map-btn,
+        .PSRV-btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 30px;
+            background: #c18a58;
+            color: white;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* GALLERY */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: .4s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03);
+        }
+
+        /* PSRV */
+
+        .PSRV {
+            max-width: 650px;
+            margin: auto;
+            text-align: center;
+        }
+
+        form {
+            display: grid;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            background: white;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 60px 20px;
+            background: #211914;
+            color: white;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 45px;
+        }
+
+        footer p {
+            margin-top: 10px;
+            opacity: .8;
+        }
+
+        /* MUSIC */
+
+        #musicBtn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: #c18a58;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 999;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 768px) {
+
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 70px;
+            }
+
+            .events {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery img {
+                height: 350px;
+            }
+
+            section {
+                padding: 70px 6%;
+            }
+
+            .section-title h2 {
+                font-size: 42px;
+            }
+
+            .time-box {
+                min-width: 90px;
+            }
+
+            .time-box strong {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">P & B</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#PSRV">PSRV</a></li>
+    </ul>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <small>We are getting married</small>
+
+        <h1>Praneeth<br>&<br>Bujji</h1>
+
+        <h2>Two hearts. One beautiful journey.</h2>
+
+        <div class="date">
+            08 may 2032
+        </div>
+
+        <a href="#story" class="scroll">
+            Explore Our Story ↓
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- STORY -->
+
+<section id="story">
+
+    <div class="section-title">
+        <span>Our Journey</span>
+        <h2>Our Story</h2>
+    </div>
+
+    <div class="story">
+
+        <p>
+            Every love story is beautiful, but ours is our favorite.
+            What started as a simple meeting slowly became a beautiful
+            journey filled with laughter, memories and countless moments
+            together.
+        </p>
+
+        <br>
+
+        <p>
+            Now, we are excited to begin the next chapter of our lives
+            together and would love to celebrate this special day with
+            our family and friends.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- COUNTDOWN -->
+
+<section class="countdown-section">
+
+    <div class="section-title">
+        <span>The Big Day</span>
+        <h2>Countdown</h2>
+    </div>
+
+    <div class="countdown">
+
+        <div class="time-box">
+            <strong id="days">00</strong>
+            <span>Days</span>
+        </div>
+
+        <div class="time-box">
+            <strong id="hours">00</strong>
+            <span>Hours</span>
+        </div>
+
+        <div class="time-box">
+            <strong id="minutes">00</strong>
+            <span>Minutes</span>
+        </div>
+
+        <div class="time-box">
+            <strong id="seconds">00</strong>
+            <span>Seconds</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EVENTS -->
+
+<section id="events">
+
+    <div class="section-title">
+        <span>Join Us</span>
+        <h2>Wedding Events</h2>
+    </div>
+
+    <div class="events">
+
+        <div class="event">
+
+            <div class="event-icon">🌸</div>
+
+            <h3>Mehendi</h3>
+
+            <p>
+                06 may 2032<br>
+                5:00 PM onwards<br>
+                Our Family Residence
+            </p>
+
+        </div>
+
+
+        <div class="event">
+
+            <div class="event-icon">🎶</div>
+
+            <h3>Sangeet</h3>
+
+            <p>
+                07 may 2032 <br>
+                7:00 PM onwards<br>
+                Grand Celebration Hall
+            </p>
+
+        </div>
+
+
+        <div class="event">
+
+            <div class="event-icon">💍</div>
+
+            <h3>Wedding</h3>
+
+            <p>
+                08 may 2032<br>
+                10:30 AM onwards<br>
+                PSR Convention Hall
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- VENUE -->
+
+<section class="venue">
+
+    <div class="section-title">
+
+        <span>Where</span>
+
+        <h2>Wedding Venue</h2>
+
+    </div>
+
+    <p>
+        PSR Convention Hall<br>
+        Muthukur Road, Nellore<br>
+        Andhra Pradesh, India
+    </p>
+
+    <a
+        class="map-btn"
+        href=https://maps.app.goo.gl/4a9D3vy3x7LaHHzg8
+        target="_blank"
+    >
+        📍 Open Google Maps
+    </a>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+    <div class="section-title">
+
+        <span>Memories</span>
+
+        <h2>Our Moments</h2>
+
+    </div>
+
+
+    <div class="gallery">
+
+        <img 
+        
+           src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80"
+           alt="Wedding couple"
+        >
+        <img src="https://i.ibb.co/7dDWTr5S/wedding.png" alt="wedding">
+        <img src="https://i.ibb.co/TxRbY3Zp/1.png" alt="wedding">
+
+        <img
+            src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80"
+            alt="Wedding"
+        >
+        <img src="https://i.ibb.co/chHF3bpB/2.png" alt="wedding">
+        <img src="https://i.ibb.co/67W9ZF9N/3.png" alt="wedding">
+
+    </div>
+
+</section>
+
+
+<!-- PSRV -->
+
+<section id="PSRV">
+
+    <div class="section-title">
+
+        <span>We Would Love To See You</span>
+
+        <h2>PSRV</h2>
+
+    </div>
+
+    <div class="PSRV">
+
+        <p>
+            Please let us know if you will be joining us
+            for our special day.
+        </p>
+
+        <form id="PSRVForm">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Your Name"
+                required
+            >
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Phone Number"
+                required
+            >
+
+            <select id="attendance" required>
+
+                <option value="">
+                    Will you attend?
+                </option>
+
+                <option value="Yes">
+                    Yes, I'll be there ❤️
+                </option>
+
+                <option value="No">
+                    Sorry, can't make it
+                </option>
+
+            </select>
+
+            <textarea
+                id="message"
+                placeholder="Leave a message..."
+            ></textarea>
+
+            <button class="PSRV-btn" type="submit">
+                Send PSRV
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>Praneeth & Bujji</h2>
+
+    <p>
+        Thank you for being part of our beautiful journey ❤️
+    </p>
+
+    <p>
+        08 • 05 • 2032
+    </p>
+
+</footer>
+
+
+<!-- MUSIC BUTTON -->
+
+<button id="musicBtn">
+    🎵
+</button>
+
+
+<!-- AUDIO -->
+
+<audio id="weddingMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+    // COUNTDOWN
+
+    const weddingDate =
+        new Date("May 8, 2032 10:30:00").getTime();
+
+
+    function updateCountdown() {
+
+        const now = new Date().getTime();
+
+        const distance = weddingDate - now;
+
+
+        if (distance <= 0) {
+
+            document.getElementById("days").innerText = "00";
+            document.getElementById("hours").innerText = "00";
+            document.getElementById("minutes").innerText = "00";
+            document.getElementById("seconds").innerText = "00";
+
+            return;
+        }
+
+
+        const days =
+            Math.floor(distance / (1000 * 60 * 60 * 24));
+
+        const hours =
+            Math.floor(
+                (distance % (1000 * 60 * 60 * 24))
+                / (1000 * 60 * 60)
+            );
+
+        const minutes =
+            Math.floor(
+                (distance % (1000 * 60 * 60))
+                / (1000 * 60)
+            );
+
+        const seconds =
+            Math.floor(
+                (distance % (1000 * 60))
+                / 1000
+            );
+
+
+        document.getElementById("days").innerText =
+            String(days).padStart(2, "0");
+
+        document.getElementById("hours").innerText =
+            String(hours).padStart(2, "0");
+
+        document.getElementById("minutes").innerText =
+            String(minutes).padStart(2, "0");
+
+        document.getElementById("seconds").innerText =
+            String(seconds).padStart(2, "0");
+    }
+
+
+    setInterval(updateCountdown, 1000);
+
+    updateCountdown();
+
+
+    // PSRV
+
+    document.getElementById("PSRVForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("name").value;
+
+            const attendance =
+                document.getElementById("attendance").value;
+
+            alert(
+                `Thank you ${name}! ❤️\nYour PSRV: ${attendance}`
+            );
+
+            this.reset();
+
+        });
+
+
+    // MUSIC
+
+    const music =
+        document.getElementById("weddingMusic");
+
+    const musicBtn =
+        document.getElementById("musicBtn");
+
+
+    musicBtn.addEventListener("click", function() {
+
+        if (music.paused) {
+
+            music.play();
+
+            musicBtn.innerText = "⏸️";
+
+        } else {
+
+            music.pause();
+
+            musicBtn.innerText = "🎵";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
